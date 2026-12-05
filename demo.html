@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Grace Cafe Kuwait | طلب مباشر واستلام سيارة</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- فونت‌های گوگل: Tajawal برای متن و Playfair Display برای برندینگ لوکس -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .brand-font {
+      font-family: 'Playfair Display', serif;
+    }
+    .custom-shadow {
+      box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-[#F9F8F6] text-[#1E1E1E] min-h-screen pb-32">
+
+  <!-- ================= نوار بالا / هویت Grace Cafe ================= -->
+  <header class="bg-[#F8F7F4]/90 border-b border-stone-200 sticky top-0 z-40 backdrop-blur-md">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3 space-x-reverse">
+        <!-- لوگوی تایپوگرافی لوکس گریس -->
+        <div class="w-11 h-11 rounded-full bg-[#181818] text-[#F9F8F6] flex items-center justify-center brand-font font-bold text-xl shadow-md border border-stone-300">
+          G
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold text-stone-900 tracking-wider brand-font">GRACE CAFE</h1>
+          <p class="text-[10px] text-stone-500 font-medium">Sharq, Kuwait • طلب مباشر</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 ml-1.5 animate-pulse"></span>
+        مفتوح للسيارات 🚗
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 pt-4">
+
+    <!-- ================= انتخاب نوع سفارش ================= -->
+    <div class="bg-stone-200/60 p-1.5 rounded-2xl flex items-center mb-5 custom-shadow">
+      <button id="tab-car" onclick="setOrderType('car')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white text-stone-900 shadow-sm">
+        <span>🚗</span>
+        <span>استلام من السيارة</span>
+      </button>
+      <button id="tab-delivery" onclick="setOrderType('delivery')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-stone-500 hover:text-stone-900">
+        <span>🛵</span>
+        <span>توصيل (+1.000 د.ك)</span>
+      </button>
+    </div>
+
+    <!-- ================= بخش محصولات اختصاصی ================= -->
+    <div class="mb-6">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 class="text-xs font-bold text-stone-400 uppercase tracking-wider">قائمة المشروبات والحلويات</h2>
+        <span class="text-[10px] text-stone-400">أسعار شاملة</span>
+      </div>
+      <div id="product-list" class="space-y-3">
+        <!-- آیتم‌ها به صورت دینامیک بارگذاری می‌شوند -->
+      </div>
+    </div>
+
+    <!-- ================= فرم اطلاعات تحویل ================= -->
+    <div class="bg-white rounded-2xl p-4 border border-stone-200/80 custom-shadow mb-6">
+      <h3 class="text-sm font-bold text-stone-900 mb-3 flex items-center gap-1.5">
+        <span>📝</span>
+        <span id="form-title">معلومات استلام السيارة (Car Service)</span>
+      </h3>
+
+      <!-- فیلدهای مخصوص تحویل در ماشین -->
+      <div id="car-fields" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">نوع ولون السيارة</label>
+          <input type="text" id="car-desc" placeholder="مثال: رينج روفر أسود / بورش كايين أبيض" class="w-full text-xs px-3.5 py-3 rounded-xl border border-stone-200 focus:border-stone-900 focus:outline-none transition-colors">
+        </div>
+      </div>
+
+      <!-- فیلدهای مخصوص تحویل در خانه -->
+      <div id="delivery-fields" class="space-y-3 hidden">
+        <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">العنوان بالتفصيل</label>
+          <input type="text" id="delivery-address" placeholder="المنطقة، قطعة، شارع، منزل" class="w-full text-xs px-3.5 py-3 rounded-xl border border-stone-200 focus:border-stone-900 focus:outline-none transition-colors">
+        </div>
+        <button type="button" onclick="getLocation()" id="gps-btn" class="w-full py-2.5 px-3 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+          <span>📍</span>
+          <span id="gps-text">إرسال موقعي الحالي عبر GPS</span>
+        </button>
+      </div>
+
+      <!-- فیلد شماره تماس -->
+      <div class="mt-3">
+        <label class="block text-xs font-medium text-stone-600 mb-1">رقم الهاتف للتواصل السريع</label>
+        <input type="tel" id="cust-phone" placeholder="965XXXXXXXX" class="w-full text-xs px-3.5 py-3 rounded-xl border border-stone-200 focus:border-stone-900 focus:outline-none transition-colors text-left" dir="ltr">
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= نوار چسبان نهایی (Sticky Footer) ================= -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-stone-200/80 p-3 z-50">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <div>
+        <span class="block text-[10px] text-stone-400 font-medium">المجموع الكلي</span>
+        <span id="total-price" class="text-lg font-extrabold text-stone-900">0.000 د.ك</span>
+      </div>
+      <button onclick="sendOrderToWhatsApp()" class="flex-1 bg-[#1A1A1A] hover:bg-stone-800 active:scale-95 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs transition-all">
+        <!-- آیکون واتس‌اپ سبز رنگ -->
+        <svg class="w-4 h-4 fill-emerald-400" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+        </svg>
+        <span>إرسال الطلب عبر واتساب</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= منطق جاوااسکریپت ================= -->
+  <script>
+    // شماره واتس‌اپ پیش‌فرض (کافه گریس کویت)
+    const CAFE_WHATSAPP_NUMBER = "96599887766"; 
+    const DELIVERY_FEE = 1.000; // هزینه پیک به دینار کویت
+
+    // لیست آیتم‌های واقعی و پرفروش کافه Grace
+    const products = [
+      {
+        id: 1,
+        name: "Grace Signature Iced Latte",
+        arName: "سبانش لاتيه جريس الخاص",
+        price: 2.500,
+        desc: "الخلطة الحصرية مع الحليب المكثف والإسبريسو الفاخر",
+        img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=500&auto=format&fit=crop&q=80"
+      },
+      {
+        id: 2,
+        name: "Ceremonial Grade Matcha",
+        arName: "ماتشا يابانية احتفالية فاخرة",
+        price: 2.750,
+        desc: "ماتشا عضوية مستوردة من أوجي اليابان مع حليب اللوز",
+        img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=500&auto=format&fit=crop&q=80"
+      },
+      {
+        id: 3,
+        name: "V60 Ethiopian Guji",
+        arName: "قهوة مقطرة V60 إثيوبيا قوجي",
+        price: 2.250,
+        desc: "إيحاءات الخوخ والياسمين وقوام حريري أنيق",
+        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&auto=format&fit=crop&q=80"
+      },
+      {
+        id: 4,
+        name: "San Sebastian Cheesecake",
+        arName: "تشيز كيك سان سيباستيان",
+        price: 3.250,
+        desc: "تقدم طازجة يومياً مع صوص الشوكولاتة البلجيكية الساخنة",
+        img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&auto=format&fit=crop&q=80"
+      },
+      {
+        id: 5,
+        name: "Iced Hibiscus & Berries",
+        arName: "كركديه مثلج مع التوت المنعش",
+        price: 1.850,
+        desc: "مشروب منعش محضر من أوراق الكركديه الطبيعية الباردة",
+        img: "https://images.unsplash.com/photo-1556881286-fc6915169721?w=500&auto=format&fit=crop&q=80"
+      }
+    ];
+
+    let cart = {};
+    let orderType = 'car';
+    let gpsCoords = "";
+
+    // رندر محصولات
+    function renderProducts() {
+      const container = document.getElementById('product-list');
+      container.innerHTML = products.map(item => `
+        <div class="bg-white rounded-2xl p-3 border border-stone-200/70 flex items-center justify-between custom-shadow">
+          <div class="flex items-center gap-3">
+            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-stone-100 flex-shrink-0">
+            <div>
+              <h4 class="text-xs font-bold text-stone-900 leading-snug">${item.arName}</h4>
+              <p class="text-[10px] text-stone-400 mb-1 leading-tight">${item.name}</p>
+              <span class="text-xs font-black text-stone-900">${item.price.toFixed(3)} د.ك</span>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 bg-stone-100 rounded-xl p-1">
+            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white flex items-center justify-center text-stone-800 font-bold active:scale-90 transition-transform shadow-xs">-</button>
+            <span id="qty-${item.id}" class="text-xs font-bold text-stone-900 w-4 text-center">0</span>
+            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-stone-900 text-white flex items-center justify-center font-bold active:scale-90 transition-transform shadow-xs">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // تغییر تعداد آیتم‌ها
+    function updateQty(id, change) {
+      if (!cart[id]) cart[id] = 0;
+      cart[id] += change;
+      if (cart[id] < 0) cart[id] = 0;
+
+      document.getElementById(`qty-${id}`).innerText = cart[id];
+      calculateTotal();
+    }
+
+    // محاسبه قیمت فاکتور
+    function calculateTotal() {
+      let subtotal = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const prod = products.find(p => p.id == id);
+        if (prod) subtotal += prod.price * qty;
+      }
+
+      let total = subtotal;
+      if (orderType === 'delivery' && subtotal > 0) {
+        total += DELIVERY_FEE;
+      }
+
+      document.getElementById('total-price').innerText = `${total.toFixed(3)} د.ك`;
+      return { subtotal, total };
+    }
+
+    // سوئیچ بین حالت ماشین و دلیوری
+    function setOrderType(type) {
+      orderType = type;
+      const tabCar = document.getElementById('tab-car');
+      const tabDelivery = document.getElementById('tab-delivery');
+      const carFields = document.getElementById('car-fields');
+      const deliveryFields = document.getElementById('delivery-fields');
+      const formTitle = document.getElementById('form-title');
+
+      if (type === 'car') {
+        tabCar.className = "flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white text-stone-900 shadow-sm";
+        tabDelivery.className = "flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-stone-500 hover:text-stone-900";
+        carFields.classList.remove('hidden');
+        deliveryFields.classList.add('hidden');
+        formTitle.innerText = "معلومات استلام السيارة (Car Service)";
+      } else {
+        tabDelivery.className = "flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white text-stone-900 shadow-sm";
+        tabCar.className = "flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-stone-500 hover:text-stone-900";
+        carFields.classList.add('hidden');
+        deliveryFields.classList.remove('hidden');
+        formTitle.innerText = "معلومات التوصيل للمنزل";
+      }
+      calculateTotal();
+    }
+
+    // استخراج لوکیشن با GPS
+    function getLocation() {
+      const gpsText = document.getElementById('gps-text');
+      if (navigator.geolocation) {
+        gpsText.innerText = "جاري تحديد الموقع بدقة...";
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            gpsCoords = `https://maps.google.com/?q=${lat},${lng}`;
+            gpsText.innerText = "✅ تم تحديد موقعك بنجاح";
+          },
+          (error) => {
+            alert("يرجى تفعيل خدمة الموقع (GPS) في متصفحك");
+            gpsText.innerText = "إرسال موقعي الحالي عبر GPS";
+          }
+        );
+      } else {
+        alert("المتصفح لا يدعم خدمة الـ GPS");
+      }
+    }
+
+    // خروجی نهایی به واتس‌اپ
+    function sendOrderToWhatsApp() {
+      const { subtotal, total } = calculateTotal();
+      
+      if (subtotal === 0) {
+        alert("يرجى اختيار مشروب أو منتج أولاً!");
+        return;
+      }
+
+      const phone = document.getElementById('cust-phone').value.trim();
+      if (!phone) {
+        alert("يرجى إدخال رقم الهاتف للتواصل");
+        return;
+      }
+
+      let orderText = "";
+      if (orderType === 'car') {
+        const carDesc = document.getElementById('car-desc').value.trim() || "غير محدد";
+        orderText += `🚗 *طلب جديد - خدمة استلام سيارة*\n`;
+        orderText += `☕ *المقهى: Grace Cafe Kuwait*\n`;
+        orderText += `🚘 مواصفات السيارة: ${carDesc}\n`;
+      } else {
+        const address = document.getElementById('delivery-address').value.trim() || "غير محدد";
+        orderText += `🛵 *طلب جديد - توصيل منازل*\n`;
+        orderText += `☕ *المقهى: Grace Cafe Kuwait*\n`;
+        orderText += `🏠 العنوان: ${address}\n`;
+        if (gpsCoords) orderText += `📍 الرابط المباشر: ${gpsCoords}\n`;
+      }
+
+      orderText += `📞 هاتف العميل: ${phone}\n`;
+      orderText += `--------------------------\n`;
+      orderText += `*الطلبات:*\n`;
+
+      for (const [id, qty] of Object.entries(cart)) {
+        if (qty > 0) {
+          const prod = products.find(p => p.id == id);
+          orderText += `• ${qty}x ${prod.arName} (${(prod.price * qty).toFixed(3)} د.ك)\n`;
+        }
+      }
+
+      orderText += `--------------------------\n`;
+      if (orderType === 'delivery') {
+        orderText += `رسوم التوصيل: ${DELIVERY_FEE.toFixed(3)} د.ك\n`;
+      }
+      orderText += `💰 *المجموع النهائي: ${total.toFixed(3)} د.ك*`;
+
+      // باز کردن واتس‌اپ
+      const encodedMsg = encodeURIComponent(orderText);
+      const whatsappURL = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodedMsg}`;
+      window.open(whatsappURL, '_blank');
+    }
+
+    // اجرای تابع رندر محصولات
+    renderProducts();
+  </script>
+</body>
+</html>
